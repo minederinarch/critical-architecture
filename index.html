@@ -18,7 +18,12 @@ html,body{margin:0;background:#141412}
 .nv button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:29px;background:rgba(20,20,18,.55);color:#F4C400;font-size:30px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:opacity .3s}
 .nv button:active{background:#F4C400;color:#141412}
 #rail{right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;align-items:center}
-#nvnum{color:#CFCFC6;font:600 13px Inter,system-ui,sans-serif;background:rgba(20,20,18,.55);padding:4px 8px;border-radius:10px;transition:opacity .3s}
+#rail.hbar{top:auto;right:auto;left:50%;transform:translateX(-50%);flex-direction:row}
+#rail button{width:var(--bs,58px);height:var(--bs,58px);border-radius:calc(var(--bs,58px)/2);font-size:calc(var(--bs,58px)*.5)}
+#rail.tiny #nvnum{display:none}
+#rot{display:none;position:fixed;top:14px;left:0;right:0;text-align:center;color:#8A8A80;font:500 14px Inter,system-ui,sans-serif;z-index:40;pointer-events:none}
+@media (orientation:portrait) and (max-width:820px){#rot{display:block}}
+#nvnum{white-space:nowrap;color:#CFCFC6;font:600 13px Inter,system-ui,sans-serif;background:rgba(20,20,18,.55);padding:4px 8px;border-radius:10px;transition:opacity .3s}
 .idle #nvnum{opacity:.25}
 .reveal-viewport,html,body{background:#141412!important}
 .idle .nv button{opacity:.25}
@@ -915,9 +920,9 @@ requestAnimationFrame(frame);
 <aside class="notes">Close on the question of the week. Turner painted an old sailing warship towed by a small steam tug to be broken up: one technology hands over to the next, at sunset, and the painting does not say whether this is progress or loss. That is where the five readings leave us: from Price’s “what was the question?” to Haukeland’s “customer problem”. Open the floor.</aside>
 </section>
 </div></div>
-<div id="rail" class="nv"><button id="bMenu" aria-label="Contents">&#9776;</button><button id="bOv" aria-label="Overview">&#9638;</button><button id="bPrev" aria-label="Back">&#8249;</button><button id="bNext" aria-label="Next">&#8250;</button><button id="bFs" aria-label="Full screen">&#x26F6;</button><div id="nvnum"></div></div><div id="scrim"></div><nav id="drawer" aria-label="Chapters"></nav>
+<div id="rail" class="nv"><button id="bMenu" aria-label="Contents">&#9776;</button><button id="bOv" aria-label="Overview">&#9638;</button><button id="bPrev" aria-label="Back">&#8249;</button><button id="bNext" aria-label="Next">&#8250;</button><button id="bFs" aria-label="Full screen">&#x26F6;</button><div id="nvnum"></div></div><div id="rot">&#8635; Rotate your phone for a larger view</div><div id="scrim"></div><nav id="drawer" aria-label="Chapters"></nav>
 <script src="lib/reveal.js"></script><script src="lib/notes/notes.js"></script>
-<script>Reveal.initialize({width:1920,height:1080,margin:0,minScale:0.1,maxScale:3,center:false,hash:true,controls:false,touch:true,jumpToSlide:true,progress:true,slideNumber:false,transition:'none',display:'',backgroundTransition:'none',plugins:[RevealNotes]});</script>
+<script>Reveal.initialize({width:1920,height:1080,margin:0,minScale:0.1,maxScale:3,center:false,hash:true,controls:false,touch:true,scrollActivationWidth:null,jumpToSlide:true,progress:true,slideNumber:false,transition:'none',display:'',backgroundTransition:'none',plugins:[RevealNotes]});</script>
 <script>const NAV=[{"t": "Opening: cover and contents.", "s": [[0, "Architecture in the Future"], [1, "Contents"]]}, {"t": "Chapter 1 · Information — Mathews 2006: Cedric Price’s Fun Palace as virtual architecture.", "s": [[2, "The Fun Palace as Virtual Architecture"], [3, "VIRTUAL ARCHITECTURE"], [4, "CEDRIC PRICE"], [5, "LONDON, 1962–66"], [6, "AN IMMENSE KIT OF PARTS"], [7, "INDETERMINACY"], [8, "THE OPEN WORK"], [9, "A BUILDING THAT CORRECTS ITSELF"], [10, "VIRTUAL ARCHITECTURE"], [11, "THE ROMANTIC CYBERNETICIAN"], [12, "Pask’s cybernetic diagram"], [13, "THE NINTH MODEL"], [14, "THE INNOCENCE OF 1964"], [15, "THE FUN PALACE · CLOSING"]]}, {"t": "Chapter 2 · Matter — Leach 2009, Digital Morphogenesis: from form-making to form-finding.", "s": [[16, "Digital Morphogenesis"], [17, "FORM-MAKING → FORM-FINDING"], [18, "NEIL LEACH"], [19, "MORPHOGENESIS"], [20, "IN·FORM·ATION"], [21, "FROM STYLE TO ETHICS"], [22, "BEIJING 2008"], [23, "MAKING ↔ FINDING"], [24, "MATTER COMPUTES"], [25, "THE SOAP BUBBLE"], [26, "DEMIURGE → CONTROLLER"], [27, "PENCIL · CHECKER · GENERATOR"], [28, "SIMULATED ANNEALING"], [29, "FROM TEXT TO MATTER"], [30, "TWO MATERIALISMS"], [31, "SYMBOL → EXPRESSION"], [32, "DIGITAL MORPHOGENESIS · CLOSING"]]}, {"t": "Chapter 3 · Construction — Carpo 2020: the robot as automated artisan.", "s": [[33, "Rise of the Machines"], [34, "WHO IS SPEAKING"], [35, "MATRIX"], [36, "SMOOTH"], [37, "STOLIDITY"], [38, "CARPO 2020 · ¶7 · GANTENBEIN WINERY, FLÄSCH, 2006"], [39, "GANTENBEIN · THE RULE"], [40, "GANTENBEIN · THE ROBOT"], [41, "THE ROBOT THAT LOOKS"], [42, "NOTATION"], [43, "AS FOUND"], [44, "CARPO 2020 · ¶10 · KENGO KUMA, GC PROSTHO, KASUGAI, 2010"], [45, "BY HAND"], [46, "SMOOTH ↔ CHUNKY"], [47, "AUTOMATED ARTISAN"], [48, "AFTER THE ROBOTS"], [49, "RISE OF THE MACHINES · CLOSING"]]}, {"t": "Chapter 4 · Practice — Maas, Arpa & Nilsson 2019: MVRDV + The Why Factory, the office as a research lab.", "s": [[50, "MVRDV + The Why Factory"], [51, "FACTOR THE WHY"], [52, "wf-visions"], [53, "COPY-PASTE ARCHITECTURE"], [54, "AGENTS AND CRISES"], [55, "ARGUMENTATION AND RESEARCH BY DESIGN"], [56, "wf-mvrdv"], [57, "DATASCAPE"], [58, "DATATOWN"], [59, "wf-extreme"], [60, "SUBLIMIZED PRAGMATISM"], [61, "THE WHY FACTORY"], [62, "FUTURE CITIES"], [63, "ONE METHOD, EIGHT QUESTIONS"], [64, "GREEN DREAM"], [65, "THE VERTICAL VILLAGE"], [66, "BARBA"], [67, "ABSOLUTE LEISURE"], [68, "COPY PASTE"], [69, "POROCITY"], [70, "(W)EGO"], [71, "SCIENCE ⇄ FICTION"], [72, "MVRDV + THE WHY FACTORY · CLOSING"]]}, {"t": "Chapter 5 · The AI office — Leach 2022, ch. 6: design as search, and Price’s question returns.", "s": [[73, "The Future of the Architectural Office"], [74, "DESIGN AS SEARCH"], [75, "ONE PHRASE, THIRTEEN YEARS"], [76, "THE ASSISTANT"], [77, "AUTODESK v THE SUPERUSER"], [78, "SPACEMAKER"], [79, "THE CLIENT’S DEMAND"], [80, "XKOOL"], [81, "FOUR STAGES"], [82, "SPACEMAKER v XKOOL"], [83, "REDESIGNING DESIGN"], [84, "THE SOLUTION SPACE"], [85, "THE FUTURE OF THE OFFICE · CLOSING"]]}, {"t": "Synthesis, discussion, sources and lexicon.", "s": [[86, "SYNTHESIS"], [87, "Sources"], [88, "Lexicon: Leach 2009 · Carpo 2020"], [89, "THANK YOU"]]}];</script>
 <script>
 const dr=document.getElementById('drawer'),sc=document.getElementById('scrim');
@@ -940,6 +945,16 @@ B('bMenu').onclick=()=>dr.classList.contains('open')?closeD():openD();
 B('bOv').onclick=()=>Reveal.toggleOverview();
 B('bPrev').onclick=()=>Reveal.prev();B('bNext').onclick=()=>Reveal.next();
 B('bFs').onclick=()=>{const d=document;if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen).call(d.documentElement)}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}};
+function lay(){const W=innerWidth,H=innerHeight,k=Math.min(W/1920,H/1080),gx=(W-1920*k)/2,gy=(H-1080*k)/2,r=B('rail'),n=6;
+ r.classList.remove('hbar','tiny');r.style.bottom='';r.style.right='10px';
+ const set=bs=>{r.style.setProperty('--bs',bs+'px');if(bs<44)r.classList.add('tiny')};
+ let bs=Math.min(58,gx-12,(H-40)/n-10);
+ if(bs>=34){r.style.right=Math.max(4,(gx-bs)/2)+'px';set(bs);return}            // empty band at the side
+ bs=Math.min(58,gy-12,(W-20)/n-10);
+ if(bs>=34){r.classList.add('hbar');r.style.bottom=Math.max(4,(gy-bs)/2)+'px';set(bs);return} // empty band below
+ const side=118*k+Math.max(gx,0);bs=Math.max(28,Math.min(58,side-10,(H-40)/n-10));  // slide margin
+ r.style.right=Math.max(4,(side-bs)/2)+'px';set(bs)}
+addEventListener('resize',lay);lay();
 Reveal.on('ready',()=>mark(false));Reveal.on('slidechanged',()=>mark(false));
 let tmr;function wake(){document.body.classList.remove('idle');clearTimeout(tmr);tmr=setTimeout(()=>document.body.classList.add('idle'),3000)}
 ['pointerdown','pointermove','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
