@@ -32,11 +32,11 @@ html,body{margin:0;background:#141412}
 .ch>.ct{display:block;width:100%;box-sizing:border-box;padding:16px 24px;font:600 18px/1.3 Inter,sans-serif;color:#F7F7F2;cursor:pointer;touch-action:manipulation}
 .ch>.ct small{display:block;color:#8A8A80;font-weight:400;font-size:14px;margin-top:4px}
 .ch.cur>.ct{background:#1E1E1B;border-left:6px solid #F4C400}
-.sl{display:none;padding:0 0 10px}
-.ch.exp .sl{display:block}
-.sl a{display:flex;gap:12px;padding:10px 24px 10px 34px;color:#CFCFC6;text-decoration:none;font-size:15px;line-height:1.3;touch-action:manipulation}
-.sl a b{color:#8A8A80;font-weight:600;min-width:28px}
-.sl a.on{color:#141412;background:#F4C400}.sl a.on b{color:#141412}
+.nsl{display:none;padding:0 0 10px}
+.ch.exp .nsl{display:block}
+.nsl a{display:flex;gap:12px;padding:10px 24px 10px 34px;color:#CFCFC6;text-decoration:none;font-size:15px;line-height:1.3;touch-action:manipulation}
+.nsl a b{color:#8A8A80;font-weight:600;min-width:28px}
+.nsl a.on{color:#141412;background:#F4C400}.nsl a.on b{color:#141412}
 .tg{float:right;color:#8A8A80;font-size:22px;padding:0 4px}
 </style></head>
 <body><div class="reveal"><div class="slides">
@@ -922,7 +922,7 @@ requestAnimationFrame(frame);
 <script>
 const dr=document.getElementById('drawer'),sc=document.getElementById('scrim');
 function chTitle(t){const m=t.split(' — ');return m.length>1?'<span>'+m[0]+'</span><small>'+m[1]+'</small>':'<span>'+t+'</span>';}
-dr.innerHTML='<h2>Contents <button id="bClose" aria-label="Close">&times;</button></h2>'+NAV.map((c,k)=>'<div class="ch" data-k="'+k+'"><div class="ct"><span class="tg">&#9662;</span>'+chTitle(c.t)+'</div><div class="sl">'+c.s.map(s=>'<a href="#" data-i="'+s[0]+'"><b>'+(s[0]+1)+'</b>'+s[1].replace(/</g,'&lt;')+'</a>').join('')+'</div></div>').join('');
+dr.innerHTML='<h2>Contents <button id="bClose" aria-label="Close">&times;</button></h2>'+NAV.map((c,k)=>'<div class="ch" data-k="'+k+'"><div class="ct"><span class="tg">&#9662;</span>'+chTitle(c.t)+'</div><div class="nsl">'+c.s.map(s=>'<a href="#" data-i="'+s[0]+'"><b>'+(s[0]+1)+'</b>'+s[1].replace(/</g,'&lt;')+'</a>').join('')+'</div></div>').join('');
 function openD(){dr.classList.add('open');sc.classList.add('open');mark(true)}
 function closeD(){dr.classList.remove('open');sc.classList.remove('open')}
 function go(i){closeD();if(Reveal.isOverview())Reveal.toggleOverview(false);Reveal.slide(i,0,-1)}
@@ -932,7 +932,7 @@ dr.addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a){e.pr
  if(tg){tg.closest('.ch').classList.toggle('exp');return}
  if(ct){const ch=ct.closest('.ch');go(NAV[+ch.dataset.k].s[0][0])}});
 sc.addEventListener('click',closeD);
-function mark(scroll){const i=Reveal.getIndices().h;document.querySelectorAll('.sl a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+function mark(scroll){const i=Reveal.getIndices().h;document.querySelectorAll('.nsl a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
  document.querySelectorAll('.ch').forEach(ch=>{const k=+ch.dataset.k,s=NAV[k].s,on=i>=s[0][0]&&i<=s[s.length-1][0];ch.classList.toggle('cur',on);if(scroll&&on){ch.classList.add('exp');const a=ch.querySelector('a.on');a&&a.scrollIntoView({block:'center'})}});
  document.getElementById('nvnum').textContent=(i+1)+' / '+Reveal.getTotalSlides()}
 const B=id=>document.getElementById(id);
@@ -943,6 +943,12 @@ B('bFs').onclick=()=>{const d=document;if(!d.fullscreenElement){(d.documentEleme
 Reveal.on('ready',()=>mark(false));Reveal.on('slidechanged',()=>mark(false));
 let tmr;function wake(){document.body.classList.remove('idle');clearTimeout(tmr);tmr=setTimeout(()=>document.body.classList.add('idle'),3000)}
 ['pointerdown','pointermove','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
+let pd=null;const vp=document.querySelector('.reveal');
+vp.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,t:Date.now()}},{passive:true});
+vp.addEventListener('pointerup',e=>{if(!pd)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y,dt=Date.now()-pd.t;pd=null;
+ if(Math.hypot(dx,dy)>12||dt>600||Reveal.isOverview()||dr.classList.contains('open'))return;
+ if(e.target.closest('a,button,iframe,.nv,#drawer,.controls'))return;
+ Reveal.next()});
 addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M'){dr.classList.contains('open')?closeD():openD()}});
 </script>
 </body></html>
